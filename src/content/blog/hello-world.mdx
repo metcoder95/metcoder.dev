@@ -1,0 +1,30 @@
+---
+title: Hello, world
+description: A sample post showing how posts are written and styled. Replace or delete it before merging to main.
+pubDate: 2026-11-06
+tags: [meta]
+---
+
+Posts are MDX files in `src/content/blog/`. Anything in that folder is published when merged to `main`.
+
+## Code
+
+Code blocks are highlighted at build time, with light and dark themes:
+
+```ts
+import { request } from 'undici';
+
+const { statusCode, body } = await request('https://metcoder.dev');
+console.log(statusCode, await body.text());
+```
+
+## Typography
+
+> Quotes, _emphasis_, [links](https://metcoder.dev) and lists all follow the site palette.
+
+- One
+- Two
+
+### Headings
+
+Second- and third-level headings show up in the table of contents above.

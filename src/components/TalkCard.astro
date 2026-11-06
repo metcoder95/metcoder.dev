@@ -1,0 +1,77 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../lib/content';
+
+interface Props {
+  talk: CollectionEntry<'talks'>;
+}
+
+const { title, summary, duration, slidesUrl, deliveries, tags } = Astro.props.talk.data;
+const anchor = Astro.props.talk.id;
+const sorted = [...deliveries].sort((a, b) => b.date.valueOf() - a.date.valueOf());
+const video = sorted.find((d) => d.videoUrl)?.videoUrl;
+---
+
+<article class="rounded-xl border border-line bg-surface p-5">
+  <h3 id={anchor} class="scroll-mt-8 font-serif text-xl font-medium text-balance">
+    {title}
+  </h3>
+  <p class="mt-2 text-sm text-muted">{summary}</p>
+  <ul class="mt-4 space-y-1 text-sm">
+    {sorted.map((d) => (
+      <li class="flex flex-col sm:flex-row sm:gap-3">
+        <time
+          datetime={d.date.toISOString()}
+          class="shrink-0 font-mono text-xs leading-5 text-muted sm:w-24"
+        >
+          {formatDate(d.date)}
+        </time>
+        <span>
+          {d.url ? (
+            <a
+              href={d.url}
+              target="_blank"
+              rel="noopener"
+              class="underline-offset-4 hover:text-accent hover:underline"
+            >
+              {d.event}
+            </a>
+          ) : (
+            d.event
+          )}
+          {d.location && <span class="text-muted"> · {d.location}</span>}
+        </span>
+      </li>
+    ))}
+  </ul>
+  <div class="mt-4 flex flex-wrap items-center gap-3 text-sm">
+    {video ? (
+      <a
+        href={video}
+        target="_blank"
+        rel="noopener"
+        class="rounded-md bg-accent px-3 py-1 font-medium text-accent-fg hover:opacity-90"
+      >
+        ▶ Watch recording
+      </a>
+    ) : (
+      <span class="rounded-md border border-dashed border-line px-3 py-1 text-muted">
+        Recording coming soon
+      </span>
+    )}
+    {slidesUrl && (
+      <a
+        href={slidesUrl}
+        target="_blank"
+        rel="noopener"
+        class="rounded-md border border-line px-3 py-1 hover:border-accent hover:text-accent"
+      >
+        View slides
+      </a>
+    )}
+    {duration && <span class="font-mono text-xs text-muted">{duration} min</span>}
+    {tags.map((t) => (
+      <span class="font-mono text-xs text-muted">#{t}</span>
+    ))}
+  </div>
+</article>

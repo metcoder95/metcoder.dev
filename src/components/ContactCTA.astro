@@ -1,0 +1,31 @@
+---
+import { site } from '../data/site';
+import NewsletterForm from './NewsletterForm.astro';
+import SocialLinks from './SocialLinks.astro';
+---
+
+<section
+  id="contact"
+  class="no-print grid gap-6 rounded-2xl border border-line bg-surface p-6 sm:grid-cols-2 sm:p-8"
+>
+  <div>
+    <h2 class="font-serif text-2xl font-medium">Get in touch</h2>
+    <p class="mt-2 text-sm text-muted">
+      Speaking invitations, open source, or just saying hi — my inbox is open.
+    </p>
+    <a
+      href={`mailto:${site.email}`}
+      class="mt-4 inline-block rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-fg transition-opacity hover:opacity-90"
+    >
+      {site.email}
+    </a>
+    <SocialLinks withEmail={false} class="mt-4" />
+  </div>
+  <div>
+    <h2 class="font-serif text-2xl font-medium">Newsletter</h2>
+    <p class="mt-2 mb-4 text-sm text-muted">
+      New posts and talks, straight to your inbox. No spam.
+    </p>
+    <NewsletterForm />
+  </div>
+</section>

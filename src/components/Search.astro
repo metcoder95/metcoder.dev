@@ -1,0 +1,120 @@
+---
+// Search UI backed by Pagefind. The index is generated after `astro build`,
+// so search works in `pnpm build && pnpm preview` and in production, not in `pnpm dev`.
+---
+
+<button
+  type="button"
+  data-search-open
+  aria-label="Search"
+  aria-haspopup="dialog"
+  class="flex items-center gap-2 rounded-md p-1.5 text-muted sm:p-2 transition-colors hover:bg-surface hover:text-fg"
+>
+  <svg
+    class="size-5"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    aria-hidden="true"
+  >
+    <circle cx="11" cy="11" r="7"></circle>
+    <path d="m20 20-3.5-3.5"></path>
+  </svg>
+  <kbd class="hidden rounded border border-line px-1.5 font-sans text-xs md:inline">⌘K</kbd>
+</button>
+
+<dialog
+  id="search-dialog"
+  aria-label="Search posts and talks"
+  class="no-print m-auto mt-[10vh] max-h-[75vh] w-[min(40rem,calc(100%-2rem))] overflow-y-auto rounded-xl border border-line bg-surface p-4 text-fg shadow-2xl backdrop:bg-black/40 backdrop:backdrop-blur-sm sm:p-6"
+>
+  <div id="search" data-pagefind-ui-container></div>
+  <p data-search-fallback hidden class="text-sm text-muted">
+    The search index is created at build time. Run <code>pnpm build && pnpm preview</code> to try it
+    locally.
+  </p>
+</dialog>
+
+<script>
+  type PagefindUIConstructor = new (opts: Record<string, unknown>) => unknown;
+
+  const dialog = document.getElementById('search-dialog') as HTMLDialogElement;
+  let loaded: Promise<void> | undefined;
+
+  const loadAsset = (tag: 'link' | 'script', url: string) =>
+    new Promise<void>((resolve, reject) => {
+      const el = document.createElement(tag);
+      if (el instanceof HTMLLinkElement) Object.assign(el, { rel: 'stylesheet', href: url });
+      else Object.assign(el, { src: url });
+      el.onload = () => resolve();
+      el.onerror = () => reject(new Error(`Failed to load ${url}`));
+      document.head.append(el);
+    });
+
+  function loadPagefind() {
+    loaded ??= Promise.all([
+      loadAsset('link', '/pagefind/pagefind-ui.css'),
+      loadAsset('script', '/pagefind/pagefind-ui.js'),
+    ]).then(() => {
+      const PagefindUI = (window as unknown as { PagefindUI: PagefindUIConstructor }).PagefindUI;
+      new PagefindUI({
+        element: '#search',
+        showSubResults: true,
+        showImages: false,
+        resetStyles: false,
+      });
+    });
+    return loaded;
+  }
+
+  async function open() {
+    dialog.showModal();
+    try {
+      await loadPagefind();
+      dialog.querySelector<HTMLInputElement>('input')?.focus();
+    } catch {
+      dialog.querySelector<HTMLElement>('[data-search-fallback]')!.hidden = false;
+    }
+  }
+
+  document
+    .querySelectorAll('[data-search-open]')
+    .forEach((btn) => btn.addEventListener('click', open));
+
+  document.addEventListener('keydown', (e) => {
+    const typing =
+      e.target instanceof HTMLElement && e.target.closest('input, textarea, [contenteditable]');
+    if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) {
+      e.preventDefault();
+      if (!dialog.open) open();
+    }
+  });
+
+  // Close when clicking the backdrop.
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+</script>
+
+<style is:global>
+  #search {
+    --pagefind-ui-scale: 0.85;
+    --pagefind-ui-primary: var(--accent);
+    --pagefind-ui-text: var(--fg);
+    --pagefind-ui-background: var(--bg);
+    --pagefind-ui-border: var(--line);
+    --pagefind-ui-tag: var(--surface);
+    --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: 0.5rem;
+    --pagefind-ui-font: inherit;
+  }
+  #search .pagefind-ui__result-link {
+    font-family: var(--font-serif);
+  }
+  #search mark {
+    background: var(--accent-soft);
+    color: var(--fg);
+  }
+</style>

@@ -1,0 +1,20 @@
+---
+import { openSource } from '../data/site';
+---
+
+<ul class="grid gap-3 sm:grid-cols-3">
+  {openSource.map((p) => (
+    <li class="relative rounded-xl border border-line bg-surface p-4 transition-colors hover:border-accent print:break-inside-avoid">
+      <a
+        href={p.url}
+        target="_blank"
+        rel="noopener"
+        class="font-serif text-lg font-medium after:absolute after:inset-0"
+      >
+        {p.name}
+      </a>
+      <p class="font-mono text-xs text-secondary">{p.role}</p>
+      <p class="mt-2 text-sm text-muted">{p.description}</p>
+    </li>
+  ))}
+</ul>

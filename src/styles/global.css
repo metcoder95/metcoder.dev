@@ -1,0 +1,110 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* Burgundy palette: #f7c9cc blush · #84223b burgundy · #27060f wine · #9bae98 sage */
+:root {
+  --bg: #fbf7f6;
+  --surface: #ffffff;
+  --fg: #2a1419;
+  --muted: #6e5459;
+  --line: #eadcdd;
+  --accent: #84223b;
+  --accent-fg: #ffffff;
+  --accent-soft: #f7c9cc;
+  --secondary: #4d6149;
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg: #160509;
+  --surface: #22090f;
+  --fg: #f3e9ea;
+  --muted: #b49ea2;
+  --line: #3a1820;
+  --accent: #f7c9cc;
+  --accent-fg: #27060f;
+  --accent-soft: #84223b;
+  --secondary: #9bae98;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Newsreader Variable', ui-serif, Georgia, serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-secondary: var(--secondary);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 2rem;
+  }
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-optical-sizing: auto;
+  }
+  ::selection {
+    @apply bg-accent-soft text-fg;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
+
+@utility prose-site {
+  @apply prose max-w-none prose-stone dark:prose-invert prose-headings:font-serif prose-headings:font-medium prose-code:before:content-none prose-code:after:content-none;
+  --tw-prose-body: var(--fg);
+  --tw-prose-headings: var(--fg);
+  --tw-prose-links: var(--accent);
+  --tw-prose-bold: var(--fg);
+  --tw-prose-quotes: var(--fg);
+  --tw-prose-quote-borders: var(--accent);
+  --tw-prose-bullets: var(--muted);
+  --tw-prose-counters: var(--muted);
+  --tw-prose-hr: var(--line);
+  --tw-prose-code: var(--fg);
+  --tw-prose-invert-body: var(--fg);
+  --tw-prose-invert-headings: var(--fg);
+  --tw-prose-invert-links: var(--accent);
+  --tw-prose-invert-bold: var(--fg);
+  --tw-prose-invert-quotes: var(--fg);
+  --tw-prose-invert-quote-borders: var(--accent);
+  --tw-prose-invert-bullets: var(--muted);
+  --tw-prose-invert-counters: var(--muted);
+  --tw-prose-invert-hr: var(--line);
+  --tw-prose-invert-code: var(--fg);
+}
+
+[data-theme='dark'] .astro-code,
+[data-theme='dark'] .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}
+
+.astro-code {
+  @apply rounded-lg border border-line text-sm;
+}
+
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

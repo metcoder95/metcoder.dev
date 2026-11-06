@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import avatar from '../assets/avatar.jpg';
+import ContactCTA from '../components/ContactCTA.astro';
+import OpenSourceList from '../components/OpenSourceList.astro';
+import PostCard from '../components/PostCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import TalkCard from '../components/TalkCard.astro';
+import { site } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPosts, getTalks } from '../lib/content';
+
+const posts = (await getPosts()).slice(0, 3);
+const talks = (await getTalks()).slice(0, 2);
+---
+
+<BaseLayout>
+  <section class="flex flex-col gap-8 sm:flex-row sm:items-center">
+    <Image
+      src={avatar}
+      alt={`Portrait of ${site.name}`}
+      width={144}
+      height={144}
+      loading="eager"
+      class="size-28 rounded-full ring-4 ring-accent-soft sm:size-32"
+    />
+    <div>
+      <h1 class="font-serif text-4xl font-medium tracking-tight sm:text-5xl">{site.name}</h1>
+      <p class="mt-2 font-serif text-xl text-muted italic">{site.tagline}</p>
+      <p class="mt-2 text-sm text-muted">Based in {site.location}</p>
+    </div>
+  </section>
+
+  <section class="mt-10 space-y-4 text-lg leading-relaxed">
+    {site.bio.map((p) => (
+      <p>{p}</p>
+    ))}
+  </section>
+
+  <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+    <a
+      href="#contact"
+      class="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-fg transition-opacity hover:opacity-90"
+    >
+      Get in touch
+    </a>
+    <a href="/resume/" class="text-sm font-medium hover:text-accent">
+      View resume →
+    </a>
+    <SocialLinks withEmail={false} />
+  </div>
+
+  <section class="mt-20">
+    <SectionHeading>Open source</SectionHeading>
+    <OpenSourceList />
+  </section>
+
+  <section class="mt-20">
+    <SectionHeading href="/talks/">Recent talks</SectionHeading>
+    <div class="grid gap-4">
+      {talks.map((talk) => (
+        <TalkCard talk={talk} />
+      ))}
+    </div>
+  </section>
+
+  <section class="mt-20">
+    <SectionHeading href="/blog/">Writing</SectionHeading>
+    {posts.length > 0 ? (
+      <div class="divide-y divide-line">
+        {posts.map((post) => (
+          <PostCard post={post} />
+        ))}
+      </div>
+    ) : (
+      <p class="text-muted">First posts are on their way — subscribe below to get them first.</p>
+    )}
+  </section>
+
+  <div class="mt-20">
+    <ContactCTA />
+  </div>
+</BaseLayout>

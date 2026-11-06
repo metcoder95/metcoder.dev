@@ -1,0 +1,34 @@
+---
+import { nav, site } from '../data/site';
+import Search from './Search.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<header class="no-print border-b border-line">
+  <div class="mx-auto flex max-w-3xl items-center justify-between gap-2 px-4 py-4">
+    <a href="/" class="flex font-serif text-xl font-medium tracking-tight">
+      {site.handle}
+      <span class="text-accent">.dev</span>
+    </a>
+    <nav class="flex items-center gap-0.5 text-sm sm:gap-2">
+      {nav.map((item) => (
+        <a
+          href={item.href}
+          aria-current={isActive(item.href) ? 'page' : undefined}
+          class:list={[
+            'rounded-md px-1.5 py-1 text-muted sm:px-2 transition-colors hover:text-fg aria-[current=page]:font-medium aria-[current=page]:text-fg',
+            // The logo already links home; save room on small screens.
+            item.href === '/' && 'hidden sm:inline',
+          ]}
+        >
+          {item.label}
+        </a>
+      ))}
+      <Search />
+      <ThemeToggle />
+    </nav>
+  </div>
+</header>

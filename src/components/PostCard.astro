@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, readingTime } from '../lib/content';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+---
+
+<article class="group relative flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:gap-6">
+  <time
+    datetime={post.data.pubDate.toISOString()}
+    class="shrink-0 font-mono text-xs text-muted sm:w-28"
+  >
+    {formatDate(post.data.pubDate)}
+  </time>
+  <div>
+    <h3 class="font-serif text-lg font-medium group-hover:text-accent">
+      <a href={`/blog/${post.id}/`} class="after:absolute after:inset-0">
+        {post.data.title}
+      </a>
+    </h3>
+    <p class="mt-1 text-sm text-muted">{post.data.description}</p>
+    <p class="mt-1 font-mono text-xs text-muted">{readingTime(post)} min read</p>
+  </div>
+</article>

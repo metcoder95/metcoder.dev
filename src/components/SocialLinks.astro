@@ -1,0 +1,35 @@
+---
+import { site, socials } from '../data/site';
+
+interface Props {
+  withEmail?: boolean;
+  class?: string;
+}
+
+const { withEmail = true, class: className } = Astro.props;
+---
+
+<ul class:list={['flex flex-wrap gap-x-4 gap-y-2 text-sm', className]}>
+  {withEmail && (
+    <li>
+      <a
+        href={`mailto:${site.email}`}
+        class="text-muted underline-offset-4 hover:text-accent hover:underline"
+      >
+        Email
+      </a>
+    </li>
+  )}
+  {socials.map((s) => (
+    <li>
+      <a
+        href={s.url}
+        rel="me noopener"
+        target="_blank"
+        class="text-muted underline-offset-4 hover:text-accent hover:underline"
+      >
+        {s.name}
+      </a>
+    </li>
+  ))}
+</ul>
