@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const Heading = `h${Astro.props.level ?? 3}` as 'h2' | 'h3';
+const Heading: 'h2' | 'h3' = Astro.props.level === 2 ? 'h2' : 'h3';
 const minutes = readingTime(post);
 ---
 

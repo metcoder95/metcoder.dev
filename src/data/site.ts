@@ -13,7 +13,7 @@ export const site = {
     'Open Source enthusiast. I help maintain Fastify, Undici, Piscina and Node.js. Sometimes speaking at conferences.',
   ],
   // Set your Buttondown username to enable the newsletter form.
-  newsletter: { buttondownUsername: '' },
+  newsletter: { buttondownUsername: '' as string },
 } as const;
 
 export const socials = [
@@ -50,7 +50,7 @@ export const openSource = [
     name: 'Node.js',
     role: 'Maintainer',
     url: 'https://github.com/nodejs/node',
-    description: 'JavaScript runtime built on Chrome\'s V8 JavaScript engine.',
+    description: "JavaScript runtime built on Chrome's V8 JavaScript engine.",
   },
 ] as const;
 

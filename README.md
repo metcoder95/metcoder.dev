@@ -10,6 +10,8 @@ Requires Node 26 (`nvm use`) and pnpm.
 pnpm install
 pnpm dev       # http://localhost:4321
 pnpm check     # type-check .astro/.ts and content schemas
+pnpm lint      # ESLint: TypeScript (type-aware), Astro and accessibility rules
+pnpm lint:fix  # apply ESLint's automatic fixes
 pnpm build     # static output in dist/ + Pagefind search index
 pnpm preview
 ```

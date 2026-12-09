@@ -16,7 +16,7 @@ const sorted = [...deliveries].sort((a, b) => b.date.valueOf() - a.date.valueOf(
 const latest = latestDelivery(talk);
 const video = sorted.find((d) => d.videoUrl)?.videoUrl;
 const sameDay = new Set(sorted.map((d) => d.date.valueOf())).size === 1;
-const Heading = `h${Astro.props.level ?? 3}` as 'h2' | 'h3';
+const Heading: 'h2' | 'h3' = Astro.props.level === 2 ? 'h2' : 'h3';
 ---
 
 <Entry>
