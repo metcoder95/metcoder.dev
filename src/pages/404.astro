@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found">
+  <h1 class="font-serif text-5xl font-normal tracking-tight">Page not found</h1>
+  <p class="mt-4 max-w-prose text-lg text-muted">
+    There’s nothing at this address. The page may have moved, or the link may be mistyped.
+  </p>
+  <p class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
+    <a href="/" class="link">
+      Go to the home page
+    </a>
+    <a href="/blog/" class="link">
+      Browse the blog
+    </a>
+  </p>
+</BaseLayout>

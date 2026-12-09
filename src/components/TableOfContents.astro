@@ -1,0 +1,30 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+const headings = Astro.props.headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+{headings.length >= 2 && (
+  <nav
+    data-pagefind-ignore
+    aria-labelledby="toc-heading"
+    class="no-print mb-12 border-l-2 border-accent-soft pl-5"
+  >
+    <p id="toc-heading" class="font-serif text-lg italic">
+      Contents
+    </p>
+    <ol class="mt-2 space-y-1 text-sm">
+      {headings.map((h) => (
+        <li class:list={[h.depth === 3 && 'pl-4']}>
+          <a href={`#${h.slug}`} class="link inline-block py-0.5">
+            {h.text}
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}

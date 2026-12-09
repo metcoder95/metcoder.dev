@@ -1,0 +1,49 @@
+---
+import { site, socials } from '../data/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  withEmail?: boolean;
+  class?: string;
+}
+
+const { withEmail = false, class: className } = Astro.props;
+
+const icons: Record<(typeof socials)[number]['name'], `simple-icons:${string}`> = {
+  GitHub: 'simple-icons:github',
+  LinkedIn: 'simple-icons:linkedin',
+  Bluesky: 'simple-icons:bluesky',
+  // X: 'simple-icons:x',
+};
+const iconLink =
+  'inline-flex size-10 items-center justify-center rounded-md text-muted transition-colors hover:bg-surface hover:text-accent';
+---
+
+<ul class:list={['-ml-2.5 flex flex-wrap items-center gap-1', className]}>
+  {withEmail && (
+    <li>
+      <a
+        href={`mailto:${site.email}`}
+        aria-label={`Email ${site.email}`}
+        title="Email"
+        class={iconLink}
+      >
+        <Icon name="mdi:email-outline" class="size-5" />
+      </a>
+    </li>
+  )}
+  {socials.map((s) => (
+    <li>
+      <a
+        href={s.url}
+        rel="me noopener"
+        target="_blank"
+        aria-label={`${s.name} (opens in new tab)`}
+        title={s.name}
+        class={iconLink}
+      >
+        <Icon name={icons[s.name]} class="size-[1.125rem]" />
+      </a>
+    </li>
+  ))}
+</ul>

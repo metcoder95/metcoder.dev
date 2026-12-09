@@ -1,0 +1,41 @@
+---
+import { site } from '../data/site';
+import NewTabHint from './NewTabHint.astro';
+
+const username = site.newsletter.buttondownUsername;
+---
+
+{username ? (
+  <form
+    action={`https://buttondown.com/api/emails/embed-subscribe/${username}`}
+    method="post"
+    target="_blank"
+    class="flex flex-col gap-2 sm:flex-row"
+  >
+    <label for="newsletter-email" class="sr-only">
+      Email address
+    </label>
+    <input
+      id="newsletter-email"
+      type="email"
+      name="email"
+      required
+      placeholder="you@example.com"
+      class="min-w-0 flex-1 rounded-lg border border-line bg-bg px-3 py-2 text-sm placeholder:text-muted"
+    />
+    <input type="hidden" value="1" name="embed" />
+    <button
+      type="submit"
+      class="rounded-lg bg-cta px-4 py-2 text-sm font-medium text-cta-fg transition-opacity hover:opacity-90"
+    >
+      Subscribe
+      <NewTabHint />
+    </button>
+  </form>
+) : (
+  <p class="text-sm">
+    <a href="/rss.xml" class="link">
+      Subscribe via RSS
+    </a>
+  </p>
+)}

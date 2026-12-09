@@ -1,0 +1,29 @@
+---
+import TalkCard from '../../components/TalkCard.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getTalks } from '../../lib/content';
+
+const talks = await getTalks();
+---
+
+<BaseLayout
+  contact
+  og="talks"
+  title="Talks"
+  description="Conference talks by Carlos Fuentes on Node.js, HTTP, open source and engineering with AI."
+>
+  <h1 class="font-serif text-5xl font-normal tracking-tight">Talks</h1>
+  <p class="mt-4 max-w-prose text-lg text-muted">
+    Conference talks on Node.js internals, open source, and engineering practice. To invite me to
+    your event,{' '}
+    <a href="#contact" class="link">
+      get in touch
+    </a>
+    .
+  </p>
+  <ul class="mt-12 divide-y divide-line" data-pagefind-body data-pagefind-meta="title:Talks">
+    {talks.map((talk) => (
+      <TalkCard talk={talk} level={2} />
+    ))}
+  </ul>
+</BaseLayout>

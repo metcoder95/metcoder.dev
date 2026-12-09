@@ -1,0 +1,96 @@
+---
+import type { MarkdownHeading } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+import BackLink from '../components/BackLink.astro';
+import PostPager from '../components/PostPager.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import { formatDate, readingTime } from '../lib/content';
+import { site } from '../data/site';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  headings?: MarkdownHeading[];
+  previous?: CollectionEntry<'blog'>;
+  next?: CollectionEntry<'blog'>;
+}
+
+const { post, headings = [], previous, next } = Astro.props;
+const { title, description, pubDate, updatedDate, tags } = post.data;
+const minutes = readingTime(post);
+const url = new URL(`/blog/${post.id}/`, Astro.site).href;
+const blogPosting = {
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  url,
+  mainEntityOfPage: url,
+  datePublished: pubDate.toISOString(),
+  dateModified: (updatedDate ?? pubDate).toISOString(),
+  keywords: tags.join(', '),
+  image: new URL(`/og/blog/${post.id}.png`, Astro.site).href,
+  author: { '@type': 'Person', name: site.name, url: Astro.site?.href },
+};
+---
+
+<BaseLayout
+  contact
+  jsonLd={blogPosting}
+  title={title}
+  description={description}
+  type="article"
+  og={`blog/${post.id}`}
+>
+  <article data-pagefind-body>
+    <header class="mb-12">
+      <BackLink href="/blog/" label="All posts" />
+      <h1 class="mt-4 font-serif text-5xl leading-tight font-normal tracking-tight text-balance">
+        {title}
+      </h1>
+      <p class="mt-4 font-serif text-xl text-muted italic">{description}</p>
+      <dl class="mt-6 flex flex-wrap items-baseline gap-x-8 gap-y-2 text-sm text-secondary">
+        <div>
+          <dt class="sr-only">Published</dt>
+          <dd>
+            <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+          </dd>
+        </div>
+        {updatedDate && (
+          <div>
+            <dt class="inline">Updated </dt>
+            <dd class="inline">
+              <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time>
+            </dd>
+          </div>
+        )}
+        <div>
+          <dt class="sr-only">Reading time</dt>
+          <dd>
+            {minutes} minute{minutes === 1 ? '' : 's'} to read
+          </dd>
+        </div>
+        {tags.length > 0 && (
+          <div>
+            <dt class="sr-only">Topics</dt>
+            <dd>
+              <ul class="flex flex-wrap gap-x-3">
+                {tags.map((tag) => (
+                  <li>
+                    <a href={`/blog/tags/${tag}/`} class="link-meta inline-block py-0.5">
+                      #{tag}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        )}
+      </dl>
+    </header>
+    <TableOfContents headings={headings} />
+    <div class="prose-site">
+      <slot />
+    </div>
+  </article>
+  <PostPager previous={previous} next={next} />
+</BaseLayout>

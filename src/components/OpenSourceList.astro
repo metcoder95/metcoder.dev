@@ -1,0 +1,19 @@
+---
+import { openSource } from '../data/site';
+import Entry from './Entry.astro';
+import NewTabHint from './NewTabHint.astro';
+---
+
+<ul class="divide-y divide-line">
+  {openSource.map((p) => (
+    <Entry>
+      <h3 class="font-serif text-2xl leading-snug font-semibold">
+        <a href={p.url} target="_blank" rel="noopener" class="link-title">
+          {p.name}
+          <NewTabHint />
+        </a>
+      </h3>
+      <p class="mt-1 text-[0.9375rem] leading-relaxed text-muted">{p.description}</p>
+    </Entry>
+  ))}
+</ul>

@@ -1,0 +1,46 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+
+interface Props {
+  /** The post above this one in the blog list (newer). */
+  previous?: CollectionEntry<'blog'>;
+  /** The post below this one in the blog list (older). */
+  next?: CollectionEntry<'blog'>;
+}
+
+const { previous, next } = Astro.props;
+---
+
+{(previous || next) && (
+  <nav aria-label="More posts" class="no-print mt-16 border-t border-line pt-10">
+    <ul class="grid gap-8 sm:grid-cols-2">
+      <li>
+        {previous && (
+          <a href={`/blog/${previous.id}/`} rel="prev" class="group block">
+            <span class="flex items-center gap-1.5 text-sm text-muted">
+              <Icon name="mdi:arrow-left" class="size-[1em]" />
+              Previous post
+            </span>
+            <span class="link-title mt-1 block font-serif text-xl leading-snug font-medium">
+              {previous.data.title}
+            </span>
+          </a>
+        )}
+      </li>
+      <li class="sm:text-right">
+        {next && (
+          <a href={`/blog/${next.id}/`} rel="next" class="group block">
+            <span class="flex items-center gap-1.5 text-sm text-muted sm:justify-end">
+              Next post
+              <Icon name="mdi:arrow-right" class="size-[1em]" />
+            </span>
+            <span class="link-title mt-1 block font-serif text-xl leading-snug font-medium">
+              {next.data.title}
+            </span>
+          </a>
+        )}
+      </li>
+    </ul>
+  </nav>
+)}

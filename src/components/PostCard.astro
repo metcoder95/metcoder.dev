@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, readingTime } from '../lib/content';
+import Entry from './Entry.astro';
+
+interface Props {
+  /** Heading level for the post title: 2 on list pages, 3 under a section heading. */
+  level?: 2 | 3;
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const Heading = `h${Astro.props.level ?? 3}` as 'h2' | 'h3';
+const minutes = readingTime(post);
+---
+
+<Entry>
+  <Fragment slot="meta">
+    <time datetime={post.data.pubDate.toISOString()} class="block">
+      {formatDate(post.data.pubDate)}
+    </time>
+    <span class="block">
+      {minutes} minute{minutes === 1 ? '' : 's'} to read
+    </span>
+  </Fragment>
+  <Heading class="font-serif text-2xl leading-snug font-medium">
+    <a href={`/blog/${post.id}/`} class="link-title">
+      {post.data.title}
+    </a>
+  </Heading>
+  <p class="mt-1 text-[0.9375rem] leading-relaxed text-muted">{post.data.description}</p>
+</Entry>

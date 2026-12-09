@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://metcoder.dev/sitemap-index.xml

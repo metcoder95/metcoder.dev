@@ -1,0 +1,19 @@
+---
+interface Props {
+  href?: string;
+  linkLabel?: string;
+}
+
+const { href, linkLabel } = Astro.props;
+---
+
+<div class="mb-8 flex items-baseline justify-between gap-4">
+  <h2 class="font-serif text-3xl font-normal tracking-tight">
+    <slot />
+  </h2>
+  {href && (
+    <a href={href} class="link inline-block py-0.5 text-sm">
+      {linkLabel}
+    </a>
+  )}
+</div>

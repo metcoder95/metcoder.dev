@@ -1,0 +1,41 @@
+---
+import PostCard from '../../components/PostCard.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPosts } from '../../lib/content';
+
+const posts = await getPosts();
+const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
+---
+
+<BaseLayout
+  og="blog"
+  title="Blog"
+  description="Writing by Carlos Fuentes on Node.js, open source and software engineering."
+>
+  <h1 class="font-serif text-5xl font-normal tracking-tight">Blog</h1>
+  <p class="mt-4 max-w-prose text-lg text-muted">
+    Notes on Node.js, open source, and building software.
+  </p>
+  {tags.length > 0 && (
+    <nav aria-label="Topics" class="mt-6">
+      <ul class="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+        {tags.map((tag) => (
+          <li>
+            <a href={`/blog/tags/${tag}/`} class="link inline-block py-0.5">
+              #{tag}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )}
+  {posts.length > 0 ? (
+    <ul class="mt-12 divide-y divide-line">
+      {posts.map((post) => (
+        <PostCard post={post} level={2} />
+      ))}
+    </ul>
+  ) : (
+    <p class="mt-12 text-muted">There are no posts to show yet.</p>
+  )}
+</BaseLayout>

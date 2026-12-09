@@ -1,0 +1,35 @@
+---
+import { site } from '../data/site';
+import NewsletterForm from './NewsletterForm.astro';
+import SocialLinks from './SocialLinks.astro';
+
+interface Props {
+  /** Hidden on pages whose "Get in touch" section already lists them. */
+  socials?: boolean;
+}
+
+const { socials = true } = Astro.props;
+const hasNewsletter = Boolean(site.newsletter.buttondownUsername);
+---
+
+<footer class="no-print border-t border-line">
+  <div class="mx-auto grid max-w-[75rem] gap-8 px-4 py-10 sm:grid-cols-[1fr_auto] sm:items-end">
+    <section aria-labelledby="newsletter-heading" class="max-w-md">
+      <h2 id="newsletter-heading" class="font-serif text-xl">
+        {hasNewsletter ? 'Newsletter' : 'Follow along'}
+      </h2>
+      <p class="mt-1 mb-4 text-sm text-muted">
+        {hasNewsletter
+          ? 'New posts and talks by email.'
+          : 'New posts and talks in your feed reader.'}
+      </p>
+      <NewsletterForm />
+    </section>
+    <div class="flex flex-col gap-2 sm:items-end">
+      {socials && <SocialLinks withEmail class="sm:mr-[-0.625rem] sm:ml-0" />}
+      <p class="text-sm text-muted">
+        © {new Date().getFullYear()} {site.name}
+      </p>
+    </div>
+  </div>
+</footer>
