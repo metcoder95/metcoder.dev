@@ -6,7 +6,7 @@ import { getPosts } from '../lib/content';
 export async function GET(context: APIContext) {
   const posts = await getPosts();
   return rss({
-    title: `${site.name} — Blog`,
+    title: `${site.brand} blog`,
     description: site.description,
     site: context.site!,
     items: posts.map((post) => ({

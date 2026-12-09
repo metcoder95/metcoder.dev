@@ -1,28 +1,32 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { formatDate, readingTime } from '../lib/content';
+import Entry from './Entry.astro';
 
 interface Props {
+  /** Heading level for the post title: 2 on list pages, 3 under a section heading. */
+  level?: 2 | 3;
   post: CollectionEntry<'blog'>;
 }
 
 const { post } = Astro.props;
+const Heading = `h${Astro.props.level ?? 3}` as 'h2' | 'h3';
+const minutes = readingTime(post);
 ---
 
-<article class="group relative flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:gap-6">
-  <time
-    datetime={post.data.pubDate.toISOString()}
-    class="shrink-0 font-mono text-xs text-muted sm:w-28"
-  >
-    {formatDate(post.data.pubDate)}
-  </time>
-  <div>
-    <h3 class="font-serif text-lg font-medium group-hover:text-accent">
-      <a href={`/blog/${post.id}/`} class="after:absolute after:inset-0">
-        {post.data.title}
-      </a>
-    </h3>
-    <p class="mt-1 text-sm text-muted">{post.data.description}</p>
-    <p class="mt-1 font-mono text-xs text-muted">{readingTime(post)} min read</p>
-  </div>
-</article>
+<Entry>
+  <Fragment slot="meta">
+    <time datetime={post.data.pubDate.toISOString()} class="block">
+      {formatDate(post.data.pubDate)}
+    </time>
+    <span class="block">
+      {minutes} minute{minutes === 1 ? '' : 's'} to read
+    </span>
+  </Fragment>
+  <Heading class="font-serif text-2xl leading-snug font-medium">
+    <a href={`/blog/${post.id}/`} class="link-title">
+      {post.data.title}
+    </a>
+  </Heading>
+  <p class="mt-1 text-[0.9375rem] leading-relaxed text-muted">{post.data.description}</p>
+</Entry>

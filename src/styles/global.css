@@ -3,37 +3,53 @@
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
-/* Burgundy palette: #f7c9cc blush · #84223b burgundy · #27060f wine · #9bae98 sage */
+/*
+ * Palette (color-hex.com/color-palette/16961):
+ *   #f7c9cc blush · #84223b burgundy · #27060f wine · #9bae98 sage · #274006 olive
+ * Burgundy/blush mark what you can act on; olive/sage mark information about it.
+ * Each pair swaps between themes so text always keeps AA contrast.
+ */
 :root {
-  --bg: #fbf7f6;
+  --bg: #fbf7f6; /* paper: a whisper of blush */
   --surface: #ffffff;
-  --fg: #2a1419;
-  --muted: #6e5459;
-  --line: #eadcdd;
-  --accent: #84223b;
+  --fg: #27060f; /* wine */
+  --muted: #6e5459; /* wine, softened */
+  --line: #eadcdd; /* blush, greyed */
+  --accent: #84223b; /* burgundy */
   --accent-fg: #ffffff;
-  --accent-soft: #f7c9cc;
-  --secondary: #4d6149;
+  --accent-soft: #f7c9cc; /* blush */
+  --secondary: #4d6149; /* olive, lifted toward sage */
+  --link: var(--accent);
+  --link-line: color-mix(in srgb, var(--link) 45%, transparent);
+  --cta: var(--accent); /* filled buttons */
+  --cta-fg: var(--accent-fg);
+  --frame: var(--accent-soft); /* avatar ring */
   color-scheme: light;
 }
 
 [data-theme='dark'] {
-  --bg: #160509;
-  --surface: #22090f;
-  --fg: #f3e9ea;
-  --muted: #b49ea2;
-  --line: #3a1820;
-  --accent: #f7c9cc;
-  --accent-fg: #27060f;
-  --accent-soft: #84223b;
-  --secondary: #9bae98;
+  --bg: #161112; /* charcoal with a trace of wine */
+  --surface: #2a1118; /* wine, lifted: cards, code, dialog */
+  --fg: #f3e9ea; /* blush, near white */
+  --muted: #c4adb1;
+  --line: #3a2c2f;
+  --accent: #f7c9cc; /* blush */
+  --accent-fg: #27060f; /* wine */
+  --accent-soft: #84223b; /* burgundy */
+  --secondary: #a3c49a; /* sage, greener so it reads as green on charcoal */
+  /* Blush is kept for the logo, avatar ring and links; filled buttons go burgundy. */
+  --link: #cf8f99; /* rose: blush with 35% burgundy */
+  --link-line: color-mix(in srgb, var(--link) 60%, transparent);
+  --cta: #84223b;
+  --cta-fg: #f7c9cc;
+  --frame: #f7c9cc;
   color-scheme: dark;
 }
 
 @theme inline {
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Newsreader Variable', ui-serif, Georgia, serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-newsreader);
+  --font-mono: var(--font-jetbrains-mono);
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-fg: var(--fg);
@@ -43,6 +59,9 @@
   --color-accent-fg: var(--accent-fg);
   --color-accent-soft: var(--accent-soft);
   --color-secondary: var(--secondary);
+  --color-cta: var(--cta);
+  --color-cta-fg: var(--cta-fg);
+  --color-frame: var(--frame);
 }
 
 @layer base {
@@ -65,11 +84,70 @@
   }
 }
 
+/* The one link style: a tinted burgundy underline that firms up on hover. */
+@utility link {
+  color: var(--link);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--link-line);
+  transition-property: text-decoration-color;
+  transition-duration: 150ms;
+  &:hover {
+    text-decoration-color: var(--link);
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* A link that is metadata (e.g. a post's topics): secondary green, same behaviour. */
+@utility link-meta {
+  color: var(--secondary);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, var(--secondary) 50%, transparent);
+  transition-property: text-decoration-color;
+  transition-duration: 150ms;
+  &:hover {
+    text-decoration-color: var(--secondary);
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* A title that is also a link: heading colour, link underline, accent on hover. */
+@utility link-title {
+  color: var(--fg);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--link-line);
+  transition-property: color, text-decoration-color;
+  transition-duration: 150ms;
+  &:hover {
+    color: var(--link);
+    text-decoration-color: var(--link);
+  }
+}
+
+/* Same link, for an icon + text pair: the underline runs under both. */
+@utility link-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375em;
+  color: var(--link);
+  border-bottom: 1px solid var(--link-line);
+  transition-property: border-color;
+  transition-duration: 150ms;
+  &:hover {
+    border-color: var(--link);
+  }
+}
+
 @utility prose-site {
-  @apply prose max-w-none prose-stone dark:prose-invert prose-headings:font-serif prose-headings:font-medium prose-code:before:content-none prose-code:after:content-none;
+  @apply prose max-w-[70ch] dark:prose-invert prose-headings:font-serif prose-headings:font-medium prose-code:before:content-none prose-code:after:content-none;
   --tw-prose-body: var(--fg);
   --tw-prose-headings: var(--fg);
-  --tw-prose-links: var(--accent);
+  --tw-prose-links: var(--link);
   --tw-prose-bold: var(--fg);
   --tw-prose-quotes: var(--fg);
   --tw-prose-quote-borders: var(--accent);
@@ -77,9 +155,16 @@
   --tw-prose-counters: var(--muted);
   --tw-prose-hr: var(--line);
   --tw-prose-code: var(--fg);
+  --tw-prose-lead: var(--muted);
+  --tw-prose-captions: var(--muted);
+  --tw-prose-kbd: var(--fg);
+  --tw-prose-th-borders: var(--line);
+  --tw-prose-td-borders: var(--line);
+  --tw-prose-pre-code: var(--fg);
+  --tw-prose-pre-bg: var(--surface);
   --tw-prose-invert-body: var(--fg);
   --tw-prose-invert-headings: var(--fg);
-  --tw-prose-invert-links: var(--accent);
+  --tw-prose-invert-links: var(--link);
   --tw-prose-invert-bold: var(--fg);
   --tw-prose-invert-quotes: var(--fg);
   --tw-prose-invert-quote-borders: var(--accent);
@@ -87,6 +172,26 @@
   --tw-prose-invert-counters: var(--muted);
   --tw-prose-invert-hr: var(--line);
   --tw-prose-invert-code: var(--fg);
+  --tw-prose-invert-lead: var(--muted);
+  --tw-prose-invert-captions: var(--muted);
+  --tw-prose-invert-kbd: var(--fg);
+  --tw-prose-invert-th-borders: var(--line);
+  --tw-prose-invert-td-borders: var(--line);
+  --tw-prose-invert-pre-code: var(--fg);
+  --tw-prose-invert-pre-bg: var(--surface);
+}
+
+.prose-site a {
+  font-weight: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--link-line);
+  transition-property: color, text-decoration-color;
+  transition-duration: 150ms;
+}
+.prose-site a:hover {
+  text-decoration-color: var(--link);
+  text-decoration-thickness: 2px;
 }
 
 [data-theme='dark'] .astro-code,
@@ -99,6 +204,17 @@
   @apply rounded-lg border border-line text-sm;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 @media print {
   body {
     background: #fff;
@@ -106,5 +222,9 @@
   }
   .no-print {
     display: none !important;
+  }
+
+  main {
+    padding: 0 !important;
   }
 }

@@ -5,8 +5,7 @@ import { renderOgImage, type OgCard } from '../../lib/og';
 
 export async function getStaticPaths() {
   const pages: { slug: string; card: OgCard }[] = [
-    { slug: 'index', card: { title: site.name, eyebrow: 'Software engineer · Speaker · OSS' } },
-    { slug: 'resume', card: { title: 'Resume', eyebrow: site.name } },
+    { slug: 'index', card: { title: site.tagline, byline: site.location } },
     { slug: 'talks', card: { title: 'Talks', eyebrow: 'Conference speaking' } },
     { slug: 'blog', card: { title: 'Blog', eyebrow: 'Writing' } },
   ];

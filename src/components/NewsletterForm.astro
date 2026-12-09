@@ -1,5 +1,6 @@
 ---
 import { site } from '../data/site';
+import NewTabHint from './NewTabHint.astro';
 
 const username = site.newsletter.buttondownUsername;
 ---
@@ -25,17 +26,16 @@ const username = site.newsletter.buttondownUsername;
     <input type="hidden" value="1" name="embed" />
     <button
       type="submit"
-      class="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-fg transition-opacity hover:opacity-90"
+      class="rounded-lg bg-cta px-4 py-2 text-sm font-medium text-cta-fg transition-opacity hover:opacity-90"
     >
       Subscribe
+      <NewTabHint />
     </button>
   </form>
 ) : (
-  <p class="text-sm text-muted">
-    Follow along via{' '}
-    <a href="/rss.xml" class="text-accent underline underline-offset-4">
-      RSS
+  <p class="text-sm">
+    <a href="/rss.xml" class="link">
+      Subscribe via RSS
     </a>
-    .
   </p>
 )}

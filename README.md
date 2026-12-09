@@ -1,6 +1,6 @@
 # metcoder.dev
 
-Personal site of Carlos Fuentes — presentation card, resume, talks and blog. Built with [Astro](https://astro.build) and Tailwind CSS, deployed to GitHub Pages.
+Personal site of Carlos Fuentes — presentation card, talks and blog. Built with [Astro](https://astro.build) and Tailwind CSS, deployed to GitHub Pages.
 
 ## Development
 
@@ -16,12 +16,11 @@ pnpm preview
 
 ## Content
 
-| What                                    | Where                           | Notes                                                                                           |
-| --------------------------------------- | ------------------------------- | ----------------------------------------------------------------------------------------------- |
-| Name, bio, socials, open source, skills | `src/data/site.ts`              | Single source for header, footer, CTA and resume                                                |
-| Blog posts                              | `src/content/blog/*.mdx`        | Published when merged to `main`                                                                 |
-| Talks                                   | `src/content/talks/*.md`        | One file per talk; `slidesUrl` per talk, `videoUrl` per delivery (else "Recording coming soon") |
-| Experience                              | `src/content/experience/*.yaml` | `start`/`end` as `YYYY-MM`; omit `end` for the current role                                     |
+| What                            | Where                    | Notes                                                                                           |
+| ------------------------------- | ------------------------ | ----------------------------------------------------------------------------------------------- |
+| Name, bio, socials, open source | `src/data/site.ts`       | Single source for header, footer and contact section                                            |
+| Blog posts                      | `src/content/blog/*.mdx` | Published when merged to `main`                                                                 |
+| Talks                           | `src/content/talks/*.md` | One file per talk; `slidesUrl` per talk, `videoUrl` per delivery (else "Recording coming soon") |
 
 Schemas live in `src/content.config.ts`; a bad frontmatter field fails the build.
 

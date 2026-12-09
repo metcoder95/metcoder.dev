@@ -1,0 +1,31 @@
+---
+// Inline SVG icon from an Iconify set, rendered at build time (no client JS).
+import { getIconData, iconToSVG, replaceIDs } from '@iconify/utils';
+import mdi from '@iconify-json/mdi/icons.json';
+import simpleIcons from '@iconify-json/simple-icons/icons.json';
+
+const sets = { mdi, 'simple-icons': simpleIcons } as const;
+
+interface Props {
+  /** e.g. `mdi:open-in-new` or `simple-icons:github`. */
+  name: `${keyof typeof sets}:${string}`;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+const [prefix, icon] = name.split(':') as [keyof typeof sets, string];
+const data = getIconData(sets[prefix], icon);
+if (!data) throw new Error(`Unknown icon: ${name}`);
+const { attributes, body } = iconToSVG(data);
+---
+
+<svg
+  viewBox={attributes.viewBox}
+  width="1em"
+  height="1em"
+  fill="currentColor"
+  aria-hidden="true"
+  focusable="false"
+  class={className}
+  set:html={replaceIDs(body)}
+/>

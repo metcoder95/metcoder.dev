@@ -8,13 +8,22 @@ import { site } from '../data/site';
 const fontsDir = join(process.cwd(), 'node_modules/@fontsource');
 const font = (pkg: string, file: string) => readFile(join(fontsDir, pkg, 'files', file));
 
-const [serif, sans, sansBold, avatar] = await Promise.all([
+const [serif, serifItalic, sans, sansBold, avatar] = await Promise.all([
   font('newsreader', 'newsreader-latin-500-normal.woff'),
+  font('newsreader', 'newsreader-latin-400-italic.woff'),
   font('inter', 'inter-latin-400-normal.woff'),
   font('inter', 'inter-latin-600-normal.woff'),
   readFile(join(process.cwd(), 'src/assets/avatar.jpg')),
 ]);
 const avatarSrc = `data:image/jpeg;base64,${avatar.toString('base64')}`;
+
+// The cat from src/components/Logo.astro, recoloured for the dark card.
+const logoSvg = (await readFile(join(process.cwd(), 'src/components/Logo.astro'), 'utf8'))
+  .replace(/^---[\s\S]*?---\s*/, '')
+  .replace(/currentColor/g, '#f7c9cc')
+  .replace(/\s(aria-hidden|focusable|class)=("[^"]*"|\{[^}]*\})/g, '')
+  .replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+const logoSrc = `data:image/svg+xml;base64,${Buffer.from(logoSvg).toString('base64')}`;
 
 type Node = { type: string; props: Record<string, unknown> };
 const h = (type: string, style: Record<string, unknown>, children?: unknown, extra = {}): Node => ({
@@ -25,10 +34,12 @@ const h = (type: string, style: Record<string, unknown>, children?: unknown, ext
 export interface OgCard {
   title: string;
   eyebrow?: string;
+  /** Line under the author's name; defaults to the tagline. */
+  byline?: string;
 }
 
 /** Renders a 1200×630 social card as PNG. */
-export async function renderOgImage({ title, eyebrow }: OgCard) {
+export async function renderOgImage({ title, eyebrow, byline = site.tagline }: OgCard) {
   const tree = h(
     'div',
     {
@@ -47,8 +58,19 @@ export async function renderOgImage({ title, eyebrow }: OgCard) {
     [
       h(
         'div',
-        { display: 'flex', fontFamily: 'Newsreader', fontSize: 34, color: '#f7c9cc' },
-        'metcoder.dev',
+        {
+          display: 'flex',
+          alignItems: 'center',
+          gap: 18,
+          fontFamily: 'Newsreader',
+          fontWeight: 500,
+          fontSize: 34,
+          color: '#f7c9cc',
+        },
+        [
+          h('img', { width: 77, height: 48 }, undefined, { src: logoSrc, width: 77, height: 48 }),
+          'Metcoder',
+        ],
       ),
       h(
         'div',
@@ -58,17 +80,21 @@ export async function renderOgImage({ title, eyebrow }: OgCard) {
             h(
               'div',
               {
-                fontSize: 24,
-                fontWeight: 600,
-                letterSpacing: 4,
-                textTransform: 'uppercase',
+                fontFamily: 'Newsreader',
+                fontStyle: 'italic',
+                fontSize: 32,
                 color: '#9bae98',
               },
               eyebrow,
             ),
           h(
             'div',
-            { fontFamily: 'Newsreader', fontSize: title.length > 48 ? 64 : 80, lineHeight: 1.1 },
+            {
+              fontFamily: 'Newsreader',
+              fontWeight: 500,
+              fontSize: title.length > 48 ? 64 : 80,
+              lineHeight: 1.1,
+            },
             title,
           ),
         ].filter(Boolean),
@@ -86,7 +112,7 @@ export async function renderOgImage({ title, eyebrow }: OgCard) {
         ),
         h('div', { display: 'flex', flexDirection: 'column' }, [
           h('div', { fontSize: 28, fontWeight: 600 }, site.name),
-          h('div', { fontSize: 22, color: '#b49ea2' }, site.tagline),
+          h('div', { fontSize: 22, color: '#b49ea2' }, byline),
         ]),
       ]),
     ],
@@ -97,6 +123,7 @@ export async function renderOgImage({ title, eyebrow }: OgCard) {
     height: 630,
     fonts: [
       { name: 'Newsreader', data: serif, weight: 500, style: 'normal' },
+      { name: 'Newsreader', data: serifItalic, weight: 400, style: 'italic' },
       { name: 'Inter', data: sans, weight: 400, style: 'normal' },
       { name: 'Inter', data: sansBold, weight: 600, style: 'normal' },
     ],

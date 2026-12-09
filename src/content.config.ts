@@ -37,25 +37,4 @@ const talks = defineCollection({
   }),
 });
 
-const experience = defineCollection({
-  loader: glob({ base: './src/content/experience', pattern: '**/*.{yaml,yml}' }),
-  schema: z.object({
-    company: z.string(),
-    companyUrl: z.url().optional(),
-    role: z.string(),
-    location: z.string().optional(),
-    // "YYYY-MM"; omit end for a current position.
-    start: z
-      .string()
-      .regex(/^\d{4}-\d{2}$/)
-      .optional(),
-    end: z
-      .string()
-      .regex(/^\d{4}-\d{2}$/)
-      .optional(),
-    highlights: z.array(z.string()).default([]),
-    stack: z.array(z.string()).default([]),
-  }),
-});
-
-export const collections = { blog, talks, experience };
+export const collections = { blog, talks };

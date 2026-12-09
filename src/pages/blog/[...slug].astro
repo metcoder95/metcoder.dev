@@ -5,13 +5,17 @@ import { getPosts } from '../../lib/content';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+  // Follow the blog list (newest first): previous is the post above, next the one below.
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, previous: posts[i - 1], next: posts[i + 1] },
+  }));
 }
 
-const { post } = Astro.props;
+const { post, previous, next } = Astro.props;
 const { Content, headings } = await render(post);
 ---
 
-<PostLayout post={post} headings={headings}>
+<PostLayout post={post} headings={headings} previous={previous} next={next}>
   <Content />
 </PostLayout>

@@ -1,5 +1,6 @@
 ---
 import BaseHead from '../components/BaseHead.astro';
+import ContactCTA from '../components/ContactCTA.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 
@@ -8,19 +9,42 @@ interface Props {
   description?: string;
   type?: 'website' | 'article';
   og?: string;
+  jsonLd?: Record<string, unknown>;
+  /** Show the "Get in touch" section at the end of the page. */
+  contact?: boolean;
 }
+
+const { contact = false, ...head } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <BaseHead {...Astro.props} />
+    <BaseHead {...head} />
   </head>
   <body class="flex min-h-dvh flex-col">
+    <a
+      href="#main"
+      class="sr-only rounded-md bg-cta text-sm font-medium text-cta-fg focus:not-sr-only focus:px-4 focus:py-2 focus:fixed focus:top-3 focus:left-3 focus:z-50"
+    >
+      Skip to content
+    </a>
     <Header />
-    <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-12 sm:py-16">
-      <slot />
+    <main
+      id="main"
+      tabindex="-1"
+      class="mx-auto outline-none w-full max-w-[75rem] flex-1 px-4 py-12 sm:py-16"
+    >
+      <!-- One reading column (date column + ~70ch of text), left-aligned in the 1200px frame. -->
+      <div class="max-w-[52rem]">
+        <slot />
+        {contact && (
+          <div class="mt-24">
+            <ContactCTA />
+          </div>
+        )}
+      </div>
     </main>
-    <Footer />
+    <Footer socials={!contact} />
   </body>
 </html>

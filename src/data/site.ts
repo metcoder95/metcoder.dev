@@ -1,25 +1,16 @@
 export const site = {
   name: 'Carlos Fuentes',
-  handle: 'metcoder',
-  title: 'Carlos Fuentes — Senior Software Engineer',
-  tagline: 'Senior Software Engineer at Auth0 · Node.js open source maintainer',
+  handle: 'metcoder95',
+  /** Shown in browser tabs and the RSS feed. */
+  brand: 'Metcoder',
+  tagline: 'Software engineer, open source enthusiast and speaker.',
   description:
-    'Carlos Fuentes is a Senior Software Engineer at Auth0 (Okta) and maintainer of Fastify, Undici and Piscina. Talks, writing, and experience.',
+    'Carlos Fuentes is a Senior Software Engineer at Auth0 (Okta) and maintainer of Fastify, Undici and Piscina. Talks, writing and open source.',
   location: 'Amsterdam, Netherlands',
   email: 'me@metcoder.dev',
   bio: [
-    'I’m a Senior Software Engineer at Auth0 (Okta), based in Amsterdam. I work on cloud-native architectures, distributed systems, and identity & access management.',
-    'Outside of work I help maintain Fastify, Undici, and Piscina — pieces of the Node.js ecosystem that a lot of the web quietly depends on — and I speak at conferences about what I learn along the way.',
-  ],
-  skills: [
-    'Node.js',
-    'TypeScript',
-    'JavaScript',
-    'Distributed systems',
-    'Cloud-native',
-    'IAM',
-    'Developer tooling',
-    'DevOps',
+    'Software Engineer (currently @Okta/Auth0)',
+    'Open Source enthusiast. I help maintain Fastify, Undici, Piscina and Node.js. Sometimes speaking at conferences.',
   ],
   // Set your Buttondown username to enable the newsletter form.
   newsletter: { buttondownUsername: '' },
@@ -29,11 +20,11 @@ export const socials = [
   { name: 'GitHub', handle: 'metcoder95', url: 'https://github.com/metcoder95' },
   {
     name: 'LinkedIn',
-    handle: 'charlie-fuentes',
-    url: 'https://www.linkedin.com/in/charlie-fuentes',
+    handle: 'metcoder',
+    url: 'https://www.linkedin.com/in/metcoder/',
   },
   { name: 'Bluesky', handle: '@metcoder.dev', url: 'https://bsky.app/profile/metcoder.dev' },
-  { name: 'X', handle: '@metcoder95', url: 'https://x.com/metcoder95' },
+  // { name: 'X', handle: '@metcoder95', url: 'https://x.com/metcoder95' },
 ] as const;
 
 export const openSource = [
@@ -55,11 +46,16 @@ export const openSource = [
     url: 'https://github.com/piscinajs/piscina',
     description: 'Fast, efficient worker thread pool for Node.js.',
   },
+  {
+    name: 'Node.js',
+    role: 'Maintainer',
+    url: 'https://github.com/nodejs/node',
+    description: 'JavaScript runtime built on Chrome\'s V8 JavaScript engine.',
+  },
 ] as const;
 
 export const nav = [
   { label: 'Home', href: '/' },
-  { label: 'Resume', href: '/resume/' },
   { label: 'Talks', href: '/talks/' },
   { label: 'Blog', href: '/blog/' },
 ] as const;

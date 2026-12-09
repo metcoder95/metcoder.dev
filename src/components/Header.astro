@@ -1,6 +1,7 @@
 ---
 import { nav, site } from '../data/site';
 import Search from './Search.astro';
+import Logo from './Logo.astro';
 import ThemeToggle from './ThemeToggle.astro';
 
 const path = Astro.url.pathname;
@@ -8,12 +9,15 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 ---
 
 <header class="no-print border-b border-line">
-  <div class="mx-auto flex max-w-3xl items-center justify-between gap-2 px-4 py-4">
-    <a href="/" class="flex font-serif text-xl font-medium tracking-tight">
-      {site.handle}
-      <span class="text-accent">.dev</span>
+  <div class="mx-auto flex max-w-[75rem] items-center justify-between gap-2 px-4 py-4">
+    <a
+      href="/"
+      aria-label={`${site.brand}, home`}
+      class="-ml-1 rounded-md p-1 text-accent transition-opacity hover:opacity-80"
+    >
+      <Logo class="h-8 w-auto" />
     </a>
-    <nav class="flex items-center gap-0.5 text-sm sm:gap-2">
+    <nav aria-label="Main" class="flex items-center gap-0.5 text-sm sm:gap-2">
       {nav.map((item) => (
         <a
           href={item.href}

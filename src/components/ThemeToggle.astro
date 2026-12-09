@@ -1,7 +1,8 @@
 <button
   id="theme-toggle"
   type="button"
-  aria-label="Toggle dark mode"
+  aria-label="Dark mode"
+  aria-pressed="false"
   class="rounded-md p-1.5 text-muted transition-colors sm:p-2 hover:bg-surface hover:text-fg"
 >
   <svg
@@ -30,11 +31,19 @@
 </button>
 
 <script>
-  document.getElementById('theme-toggle')?.addEventListener('click', () => {
-    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
+  const toggle = document.getElementById('theme-toggle')!;
+  const root = document.documentElement;
+  const sync = () => toggle.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+  sync();
+  new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  toggle.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    (window as unknown as { __applyTheme: (theme: string) => void }).__applyTheme(next);
     try {
-      localStorage.setItem('theme', next);
+      // Choosing the OS theme again means "follow the system" from now on.
+      if (next === system) localStorage.removeItem('theme');
+      else localStorage.setItem('theme', next);
     } catch {}
   });
 </script>

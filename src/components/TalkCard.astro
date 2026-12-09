@@ -1,45 +1,52 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { formatDate } from '../lib/content';
+import { formatDate, latestDelivery } from '../lib/content';
+import Entry from './Entry.astro';
+import NewTabHint from './NewTabHint.astro';
 
 interface Props {
+  /** Heading level for the talk title: 2 on list pages, 3 under a section heading. */
+  level?: 2 | 3;
   talk: CollectionEntry<'talks'>;
 }
 
-const { title, summary, duration, slidesUrl, deliveries, tags } = Astro.props.talk.data;
-const anchor = Astro.props.talk.id;
+const { talk } = Astro.props;
+const { title, summary, duration, slidesUrl, deliveries } = talk.data;
 const sorted = [...deliveries].sort((a, b) => b.date.valueOf() - a.date.valueOf());
+const latest = latestDelivery(talk);
 const video = sorted.find((d) => d.videoUrl)?.videoUrl;
+const sameDay = new Set(sorted.map((d) => d.date.valueOf())).size === 1;
+const Heading = `h${Astro.props.level ?? 3}` as 'h2' | 'h3';
 ---
 
-<article class="rounded-xl border border-line bg-surface p-5">
-  <h3 id={anchor} class="scroll-mt-8 font-serif text-xl font-medium text-balance">
+<Entry>
+  <Fragment slot="meta">
+    <time datetime={latest.date.toISOString()} class="block">
+      {formatDate(latest.date)}
+    </time>
+    {duration && <span class="block">{duration} minutes</span>}
+  </Fragment>
+  <Heading
+    id={talk.id}
+    class="scroll-mt-8 font-serif text-2xl leading-snug font-medium text-balance"
+  >
     {title}
-  </h3>
-  <p class="mt-2 text-sm text-muted">{summary}</p>
-  <ul class="mt-4 space-y-1 text-sm">
+  </Heading>
+  <p class="mt-2 text-[0.9375rem] leading-relaxed text-muted">{summary}</p>
+  <ul class="mt-3 space-y-1 text-sm">
     {sorted.map((d) => (
-      <li class="flex flex-col sm:flex-row sm:gap-3">
-        <time
-          datetime={d.date.toISOString()}
-          class="shrink-0 font-mono text-xs leading-5 text-muted sm:w-24"
-        >
-          {formatDate(d.date)}
-        </time>
-        <span>
-          {d.url ? (
-            <a
-              href={d.url}
-              target="_blank"
-              rel="noopener"
-              class="underline-offset-4 hover:text-accent hover:underline"
-            >
-              {d.event}
-            </a>
-          ) : (
-            d.event
-          )}
-          {d.location && <span class="text-muted"> · {d.location}</span>}
+      <li>
+        {d.url ? (
+          <a href={d.url} target="_blank" rel="noopener" class="link">
+            {d.event}
+            <NewTabHint />
+          </a>
+        ) : (
+          d.event
+        )}
+        <span class="font-serif text-muted italic">
+          {d.location && `, ${d.location}`}
+          {!sameDay && `, ${formatDate(d.date)}`}
         </span>
       </li>
     ))}
@@ -50,12 +57,13 @@ const video = sorted.find((d) => d.videoUrl)?.videoUrl;
         href={video}
         target="_blank"
         rel="noopener"
-        class="rounded-md bg-accent px-3 py-1 font-medium text-accent-fg hover:opacity-90"
+        class="rounded-md bg-cta px-3 py-1.5 font-medium text-cta-fg hover:opacity-90"
       >
-        ▶ Watch recording
+        Watch recording
+        <NewTabHint />
       </a>
     ) : (
-      <span class="rounded-md border border-dashed border-line px-3 py-1 text-muted">
+      <span class="rounded-md border border-dashed border-line px-3 py-1.5 text-muted">
         Recording coming soon
       </span>
     )}
@@ -64,14 +72,11 @@ const video = sorted.find((d) => d.videoUrl)?.videoUrl;
         href={slidesUrl}
         target="_blank"
         rel="noopener"
-        class="rounded-md border border-line px-3 py-1 hover:border-accent hover:text-accent"
+        class="rounded-md border border-line px-3 py-1.5 hover:border-accent hover:text-accent"
       >
         View slides
+        <NewTabHint />
       </a>
     )}
-    {duration && <span class="font-mono text-xs text-muted">{duration} min</span>}
-    {tags.map((t) => (
-      <span class="font-mono text-xs text-muted">#{t}</span>
-    ))}
   </div>
-</article>
+</Entry>
