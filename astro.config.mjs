@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig, fontProviders } from 'astro/config';
+import { defineConfig, envField, fontProviders } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
@@ -22,6 +22,17 @@ const variants = (pkg, weight, styles) =>
 // https://astro.build/config
 export default defineConfig({
   site: 'https://metcoder.dev',
+  env: {
+    schema: {
+      // Cloudflare Web Analytics site token, injected at build time (see deploy.yml).
+      // Public by nature (it ends up in the page HTML); when unset, no analytics script is rendered.
+      CLOUDFLARE_ANALYTICS_TOKEN: envField.string({
+        context: 'server',
+        access: 'public',
+        optional: true,
+      }),
+    },
+  },
   integrations: [mdx(), sitemap()],
   fonts: [
     {
