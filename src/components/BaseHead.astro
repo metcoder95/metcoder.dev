@@ -1,5 +1,6 @@
 ---
 import { Font } from 'astro:assets';
+import { CLOUDFLARE_ANALYTICS_TOKEN } from 'astro:env/server';
 import '../styles/global.css';
 import { site } from '../data/site';
 
@@ -85,3 +86,12 @@ const ogImage = new URL(`/og/${og}.png`, Astro.site);
     });
   })();
 </script>
+
+{import.meta.env.PROD && CLOUDFLARE_ANALYTICS_TOKEN && (
+  <script
+    is:inline
+    type="module"
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon={JSON.stringify({ token: CLOUDFLARE_ANALYTICS_TOKEN })}
+  ></script>
+)}
